@@ -1,0 +1,298 @@
+import React, { useState, useEffect } from 'react';
+const JobFrom = () => {
+  return (
+    <>
+  <h5 className="txt-primary fw-semibold mb-4" id="form_title">
+    Add Job
+  </h5>
+  <form action="javascript:void(0);" id="job_post_form">
+    <div className="mb-3">
+      <label htmlFor="add_job_title" className="form-label">
+        Job Title*
+      </label>
+      <input
+        type="text"
+        className="form-control fs-8 required"
+        id="add_job_title"
+        placeholder="Enter Company Name"
+      />
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_role" className="form-label">
+        Role*
+      </label>
+      <input
+        type="text"
+        className="form-control fs-8 required ui-autocomplete-input"
+        id="add_role"
+        placeholder="Enter job role"
+      />
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_location" className="form-label">
+        Job Location*
+      </label>
+      <div className="row">
+        <div className="col-6">
+          <select
+            name="add_location_type"
+            id="add_location_type"
+            className="form-select fs-8 required pcholder"
+          >
+            <option value="">Select an option</option>
+            <option value="Remote">Remote</option>
+            <option value="at_office">At office</option>
+          </select>
+        </div>
+        <div className="col-6">
+          <input
+            type="text"
+            className="form-control fs-8 pac-target-input"
+            id="add_location"
+            placeholder="Enter Location"
+            autoComplete="off"
+            disabled=""
+          />
+        </div>
+      </div>
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_jd" className="form-label">
+        Job Description*
+      </label>
+      <textarea
+        className="form-control required"
+        name="jd"
+        id="add_jd"
+        placeholder="Enter Job Description"
+        rows={3}
+        defaultValue={""}
+      />
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_key_responsibility" className="form-label">
+        Key Responsibilities
+      </label>
+      <textarea
+        className="form-control "
+        name="add_key_responsibility"
+        id="key_responsibility"
+        placeholder="Enter key responsibilities"
+        rows={3}
+        defaultValue={""}
+      />
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_emp_type" className="form-label">
+        Employment Type
+      </label>
+      <select
+        name="add_emp_type"
+        id="add_emp_type"
+        className="form-select fs-8 pcholder"
+      >
+        <option value="">Select an option</option>
+        <option value="Full Time">Full Time</option>
+        <option value="Part Time">Part Time</option>
+        <option value="Internship">Internship</option>
+      </select>
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_edu" className="form-label">
+        Education
+      </label>
+      <input
+        type="text"
+        name="add_edu"
+        id="add_edu"
+        className="form-control"
+        placeholder=""
+      />
+    </div>
+    <div className="row mb-3">
+      <div className="col-6">
+        <label htmlFor="add_min_exp" className="form-label">
+          Minimum Experience
+        </label>
+        <input
+          type="number"
+          className="form-control fs-8"
+          id="add_min_exp"
+          placeholder="Enter Minimum Experience"
+        />
+      </div>
+      <div className="col-6">
+        <label htmlFor="add_max_exp" className="form-label">
+          Maximum Experience
+        </label>
+        <input
+          type="number"
+          className="form-control fs-8"
+          id="add_max_exp"
+          placeholder="Enter Maximum Experience"
+        />
+      </div>
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_salary" className="form-label">
+        Salary
+      </label>
+      <input
+        type="text"
+        name="add_salary"
+        id="add_salary"
+        className="form-control"
+        placeholder="Enter Salary"
+      />
+      {/* <select name="add_salary" id="add_salary" className="form-select fs-8 pcholder">
+							    	<option value="">Select an option</option>
+							    
+							    </select> */}
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_skills" className="form-label">
+        Skills
+      </label>
+      <input
+        type="text"
+        className="form-control fs-8 ui-autocomplete-input"
+        id="add_skills"
+        placeholder="List of skills"
+      />
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_pref_cat" className="form-label">
+        Preference Category*
+      </label>
+      <select
+        name="add_pref_cat[]"
+        id="add_pref_cat"
+        className="form-select fs-8 select2 select2-hidden-accessible"
+        multiple=""
+        required=""
+        data-select2-id="add_pref_cat"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        {/* <option value="">Select an option</option> */}
+        {/*<option value="Women">Women</option>
+							    	<option value="Person with Disability (PwD)">Person with Disability (PwD)</option>
+							    	<option value="LGBTQI+">LGBTQI+</option>
+							    	<option value="Veterans">Veterans</option>
+							    	<option value="Elderly">Elderly</option>	*/}
+        <option value="Women">Women</option>
+        <option value="">Women Returnee to</option>
+        <option value="PWD">Person with Disability (PwD)</option>
+        <option value="LGBTQI+">LGBTQIA++</option>
+        <option value="retired">Retired Professionals</option>
+        <option value="veterans" data-select2-id={2}>
+          Veterans (Army/Navy/AirForce)
+        </option>
+        <option value="neurodiverse">Neurodiverse</option>
+      </select>
+      <span
+        className="select2 select2-container select2-container--default"
+        dir="ltr"
+        data-select2-id={1}
+        style={{ width: "auto" }}
+      >
+        <span className="selection">
+          <span
+            className="select2-selection select2-selection--multiple"
+            role="combobox"
+            aria-haspopup="true"
+            aria-expanded="false"
+            tabIndex={-1}
+          >
+            <ul className="select2-selection__rendered">
+              <li
+                className="select2-selection__choice"
+                title="Veterans (Army/Navy/AirForce)"
+                data-select2-id={3}
+              >
+                <span
+                  className="select2-selection__choice__remove"
+                  role="presentation"
+                >
+                  ×
+                </span>
+                Veterans (Army/Navy/AirForce)
+              </li>
+              <li className="select2-search select2-search--inline">
+                <input
+                  className="select2-search__field"
+                  type="search"
+                  tabIndex={0}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck="false"
+                  role="textbox"
+                  aria-autocomplete="list"
+                  placeholder=""
+                  style={{ width: "0.75em" }}
+                />
+              </li>
+            </ul>
+          </span>
+        </span>
+        <span className="dropdown-wrapper" aria-hidden="true" />
+      </span>
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_industry" className="form-label">
+        Industry
+      </label>
+      <input
+        type="text"
+        className="form-control fs-8 ui-autocomplete-input"
+        id="add_industry"
+        placeholder="Enter industry"
+      />
+    </div>
+    <div className="mb-3">
+      <label htmlFor="add_expiry" className="form-label">
+        Job Expiry*
+      </label>
+      <input
+        type="date"
+        className="form-control fs-8 required"
+        id="add_expiry"
+      />
+    </div>
+    <div className="mb-3 pt-3  form-check form-switch">
+      <input
+        className="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="add_acitve"
+        name="add_acitve"
+        defaultChecked=""
+        defaultValue="is_active"
+        //  onChange={handleChange}
+      />
+    </div>
+    <div className="mt-5">
+      <button
+        className="btn btn-block  text-white py-2 px-5  my-3 "
+        id="job_post"
+        data-loading-text="<i className='fa fa-circle-o-notch fa-spin'></i> Saving..."
+        style={{}}
+      >
+        Submit
+      </button>
+      <button
+        className="btn btn-block  text-white py-2 px-5  my-3 hide"
+        id="edit_job_post_save"
+        data-loading-text="<i className='fa fa-circle-o-notch fa-spin'></i> Updating..."
+        style={{ display: "none" }}
+      >
+        Update
+      </button>
+    </div>
+  </form>
+    </>
+  );
+};
+
+export default JobFrom;

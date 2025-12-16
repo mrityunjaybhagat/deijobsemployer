@@ -1,17 +1,25 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { BrowserRouter } from 'react-router-dom';
+import { AuthProvider } from './utils/AuthProvider'; // Import your AuthProvider
 
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js"; // <-- needed for accordion/collapse
+import TagManager from "react-gtm-module";
 const root = ReactDOM.createRoot(document.getElementById('root'));
+TagManager.initialize({ gtmId: "GTM-TM8VGBNS" });
 root.render(
   <React.StrictMode>
-    <App />
+    <AuthProvider> {/* Wrap your app with AuthProvider */}
+      <BrowserRouter basename="/employer">
+        <App />
+      </BrowserRouter>
+    </AuthProvider>
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
